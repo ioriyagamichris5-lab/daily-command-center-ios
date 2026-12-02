@@ -27,8 +27,18 @@ python server.py --host 0.0.0.0
 
 Then in the app's **Settings**:
 
-- Address: `192.168.x.x:8765` (the PC's LAN IP, no `http://` needed)
+- Address: `100.114.177.86:8765` (Tailscale - works from any network) or
+  `192.168.10.18:8765` (same Wi-Fi)
 - Token: the access token printed by the server
+
+### A note on App Transport Security
+
+`Sources/Info.plist` sets `NSAllowsArbitraryLoads` and **must not** also set
+`NSAllowsLocalNetworking`. When both are present iOS ignores
+`NSAllowsArbitraryLoads` and applies strict ATS, which rejects Tailscale
+addresses because `100.64.0.0/10` is CGNAT rather than an RFC1918 private
+range. The app then fails with "The resource could not be loaded because the
+App Transport Security policy requires the use of a secure connection."
 
 ## Building
 
