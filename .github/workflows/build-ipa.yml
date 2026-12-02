@@ -55,12 +55,14 @@ jobs:
           APP_PATH="$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name '*.app' -print -quit)"
           if [ -z "$APP_PATH" ]; then echo "No .app produced"; exit 1; fi
           echo "App: $APP_PATH"
+          echo "--- bundle contents ---"
+          ls -la "$APP_PATH"
           rm -rf Payload
           mkdir -p Payload
           cp -R "$APP_PATH" Payload/
           zip -qry DailyCommandCenter-unsigned.ipa Payload
           ls -lh DailyCommandCenter-unsigned.ipa
-          unzip -l DailyCommandCenter-unsigned.ipa | head -25
+          unzip -l DailyCommandCenter-unsigned.ipa
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4

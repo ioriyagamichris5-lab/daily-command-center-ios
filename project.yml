@@ -26,7 +26,7 @@ targets:
           - "Info.plist"
     settings:
       base:
-        PRODUCT_NAME: Daily Command Center
+        PRODUCT_NAME: DailyCommandCenter
         PRODUCT_BUNDLE_IDENTIFIER: com.drahm.dailycommandcenter
         INFOPLIST_FILE: Sources/Info.plist
         GENERATE_INFOPLIST_FILE: "NO"
