@@ -10,17 +10,17 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("192.168.10.18:8765", text: $addressDraft)
+                    TextField("100.114.177.86:8765", text: $addressDraft)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                         .keyboardType(.URL)
-                    SecureField("access token", text: $tokenDraft)
+                    SecureField("paste the access token", text: $tokenDraft)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                 } header: {
                     Text("Your PC")
                 } footer: {
-                    Text("The address is the PC that runs the daily command center, including the port. Leave http:// off — it is added automatically.")
+                    Text("Address: the PC that runs the daily command center, including the port. Leave http:// off - it is added automatically.\n\nToken: open C:\\Users\\drahm\\daily\\mobile-token.txt on the PC and paste the line. You can also paste the whole URL from start-mobile.cmd - the token is pulled out of it for you.")
                 }
 
                 Section {
@@ -96,8 +96,21 @@ struct SettingsView: View {
     }
 
     private func applyAndConnect() {
-        store.serverAddress = addressDraft.trimmingCharacters(in: .whitespacesAndNewlines)
-        store.token = tokenDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+        var address = addressDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+        var token = tokenDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+
+        // If the whole URL from start-mobile.cmd was pasted, pull the token
+        // out of the query string instead of trying to use it as the address.
+        if let cut = address.range(of: "?token=") {
+            let tail = String(address[cut.upperBound...])
+            let extracted = tail.split(separator: "&").first.map(String.init) ?? tail
+            if !extracted.isEmpty { token = extracted }
+            address = String(address[..<cut.lowerBound])
+        }
+        while address.hasSuffix("/") { address.removeLast() }
+
+        store.serverAddress = address
+        store.token = token
         Task {
             await store.refresh()
             if store.isConnected { dismiss() }

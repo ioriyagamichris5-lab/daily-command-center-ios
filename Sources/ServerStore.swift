@@ -31,7 +31,8 @@ final class ServerStore: ObservableObject {
         let defaults = UserDefaults.standard
         let savedAddress = defaults.string(forKey: addressKey) ?? ""
         let savedToken = defaults.string(forKey: tokenKey) ?? ""
-        serverAddress = savedAddress
+        // Default to the Tailscale address so it works from any network.
+        serverAddress = savedAddress.isEmpty ? "100.114.177.86:8765" : savedAddress
         token = savedToken
     }
 

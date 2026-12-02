@@ -30,8 +30,12 @@ struct APIClient {
         if !trimmed.lowercased().hasPrefix("http://") && !trimmed.lowercased().hasPrefix("https://") {
             trimmed = "http://" + trimmed
         }
+        // The base address is just host[:port]. Drop any query or fragment -
+        // a pasted "?token=..." is pulled out separately by the settings screen.
+        if let cut = trimmed.range(of: "?") { trimmed = String(trimmed[..<cut.lowerBound]) }
+        if let cut = trimmed.range(of: "#") { trimmed = String(trimmed[..<cut.lowerBound]) }
         while trimmed.hasSuffix("/") { trimmed.removeLast() }
-        guard let url = URL(string: trimmed) else { throw APIError.badURL }
+        guard let url = URL(string: trimmed), url.host != nil else { throw APIError.badURL }
         self.baseURL = url
         self.token = token.trimmingCharacters(in: .whitespacesAndNewlines)
     }

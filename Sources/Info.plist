@@ -44,9 +44,10 @@
 	</array>
 	<key>NSAppTransportSecurity</key>
 	<dict>
+		<!-- NSAllowsLocalNetworking must NOT be set here: when it is present,
+		     iOS ignores NSAllowsArbitraryLoads and enforces strict ATS, which
+		     blocks Tailscale addresses (100.64.0.0/10 is CGNAT, not RFC1918). -->
 		<key>NSAllowsArbitraryLoads</key>
-		<true/>
-		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
 	<key>NSLocalNetworkUsageDescription</key>
