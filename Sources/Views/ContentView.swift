@@ -56,7 +56,7 @@ struct ContentView: View {
             }
             .task {
                 await store.refresh()
-                store.startPolling()
+                await store.startPolling()
             }
             .onDisappear { store.stopPolling() }
             .onChange(of: scenePhase) { _, phase in

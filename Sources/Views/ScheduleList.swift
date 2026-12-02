@@ -11,13 +11,13 @@ struct ScheduleList: View {
                 .foregroundStyle(Theme.muted)
 
             if let blocks = store.record?.blocks {
-                ForEach(Array(blocks.enumerated()), id: \.element.id) { index, block in
+                ForEach(blocks) { block in
                     BlockRow(block: block) {
                         Task { await store.toggle(block) }
                     } onMissed: {
                         Task { await store.markMissed(block) }
                     }
-                    if index < blocks.count - 1 {
+                    if block.id != blocks.last?.id {
                         Divider().background(Theme.line)
                     }
                 }
