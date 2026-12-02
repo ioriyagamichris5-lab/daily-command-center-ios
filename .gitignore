@@ -1,0 +1,14 @@
+# Xcode / build output
+build/
+DerivedData/
+*.xcodeproj
+*.xcworkspace
+*.ipa
+*.app
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
